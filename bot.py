@@ -3,6 +3,8 @@ import logging
 import os
 from typing import Dict, Optional
 
+import nest_asyncio
+
 from telegram import Update, Message
 from telegram.ext import (
     Application,
@@ -272,6 +274,7 @@ async def main() -> None:
 
 
 if __name__ == "__main__":
+    nest_asyncio.apply()
     try:
         asyncio.run(main())
     except (KeyboardInterrupt, SystemExit):
